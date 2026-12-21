@@ -241,15 +241,9 @@
   <section class="section">
     <div class="container is-max-desktop has-text-centered">
       <h2 class="title is-3">Can previews identify the best seed?</h2>
-      <div class="content has-text-justified">
-        <p>We rank eight previews for each prompt and compare their ordering with the ranking of the full renders.
-        Across scoring methods and guidance scales, average Spearman correlation rises from 0.298 with ConSolver
-        to 0.387 with our method on SD 1.5, and from 0.319 with LD3 to 0.421 on SDXL.</p>
-        <p>For FLUX.1-dev, screening eight four-step previews and rendering one selected seed takes
-        <b>60 denoiser evaluations</b>. Rendering all eight takes 224. The selected image earns an average
-        PickScore of 23.19, compared with 22.93 for random selection and 23.53 for the best of eight full renders.
-        See <a href="https://arxiv.org/html/2609.34406v1#S4">Tables 3 and 4</a> for the full comparison.</p>
-      </div>
+      <p>Corrected previews better preserve the full-image rankings on SD 1.5 and SDXL.
+        On FLUX.1-dev, previewing eight seeds and rendering one takes <b>60 denoiser evaluations instead of 224</b>.
+        <a href="https://arxiv.org/html/2609.34406v1#S4">Tables 3 and 4</a></p>
     </div>
   </section>
 
@@ -286,6 +280,26 @@
     </div>
   </section>
   <!-- End image carousel -->
+
+  <section class="section" id="human-evaluation">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Human Evaluation</h2>
+      <figure>
+        <a href="static/images/user_study.png" target="_blank" rel="noopener">
+          <img src="static/images/user_study.png" width="620" loading="lazy"
+            alt="Distribution of ratings from 1 to 5 for DPM++, LD3, and our method. Our method received the largest share of ratings of 4 and 5.">
+        </a>
+        <figcaption class="content mt-3">About <b>54%</b> of ratings for our method were 5 out of 5,
+          compared with 28% for LD3 and 25% for DPM++.</figcaption>
+      </figure>
+      <!-- Add href="https://..." to each survey below to activate its link. -->
+      <div class="buttons is-centered mt-4 survey-links">
+        <a class="button is-rounded is-dark">Survey 1</a>
+        <a class="button is-rounded is-dark">Survey 2</a>
+        <a class="button is-rounded is-dark">Survey 3</a>
+      </div>
+    </div>
+  </section>
 
   <!--BibTex citation -->
   <section class="section" id="BibTeX">

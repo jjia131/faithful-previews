@@ -167,3 +167,8 @@ body {
     font-size: 9vw;
   }
 }
+
+.survey-links a:not([href]) {
+  opacity: 0.55;
+  pointer-events: none;
+}
