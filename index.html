@@ -47,7 +47,7 @@
   <details id="survey" class="publication-authors" open>
     <summary>
       <span class="survey-open">Still accepting responses</span>
-      <span class="survey-closed">I’m not an ad! 👋<br>Join our human evaluation survey</span>
+      <span class="survey-closed">I’m not an ad! 👋<br>Participate in our survey</span>
       <span class="survey-toggle" aria-hidden="true"></span>
     </summary>
     <div class="survey-body">
@@ -57,9 +57,14 @@
         <figure><img src="static/images/tower-final.png" alt="20-step reference of the same stone church tower">Final image</figure>
       </div>
       <div class="survey-choices">
-        <a href="https://forms.gle/sb51yeSd2nad6EFL6" target="_blank" rel="noopener noreferrer">Survey 1</a>
-        <a href="https://forms.gle/eCC71riLQ7fso3sC7" target="_blank" rel="noopener noreferrer">Survey 2</a>
-        <a href="https://forms.gle/mQWxP1QXWgCNSFCN7" target="_blank" rel="noopener noreferrer">Survey 3</a>
+        <a id="survey-link" href="https://forms.gle/sb51yeSd2nad6EFL6" target="_blank" rel="noopener noreferrer">Take the survey</a>
+        <script>
+          {
+            const link = document.getElementById('survey-link');
+            const forms = [link.href, 'https://forms.gle/eCC71riLQ7fso3sC7', 'https://forms.gle/mQWxP1QXWgCNSFCN7'];
+            link.href = forms[Math.floor(Math.random() * forms.length)];
+          }
+        </script>
       </div>
     </div>
   </details>
@@ -312,7 +317,7 @@
         <figcaption class="content mt-3">In the original study, about <b>54%</b> of ratings for our method were 5 out of 5,
           compared with 28% for LD3 and 25% for DPM++.</figcaption>
       </figure>
-      <p class="mt-4"><button class="button is-link is-light is-rounded" id="show-survey">Open survey options</button>
+      <p class="mt-4"><button class="button is-link is-light is-rounded" id="show-survey">Show survey invitation</button>
       </p>
       <script>
         document.getElementById("show-survey").onclick = () => {
