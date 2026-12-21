@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unlocking Few-Step Diffusion for Faithful Previews</title>
+<meta name="description" content="Compare corrected diffusion previews with full-step renders from the same noise across FLUX.1-dev, SDXL and Stable Diffusion 1.5.">
+<link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
+</head>
+<body id="top">
+<header><nav aria-label="Project">
+<a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor" transform="rotate(-12 16 16)"><rect x="1" y="3" width="21" height="21" rx="5" opacity=".22"/><rect x="6" y="6" width="21" height="21" rx="5" opacity=".48"/><rect x="11" y="9" width="21" height="21" rx="5"/></g></svg>Faithful Previews</a>
+<a href="#method">Method</a><a href="#selection">Selection</a><a class="pill" href="#checkpoints">Checkpoints ↓</a>
+</nav></header>
+<main>
+<div class="intro">
+<h1>Unlocking Few-Step Diffusion<br> for <em>Faithful Previews</em></h1>
+<p>See what a diffusion model will generate in just a few steps.<br> Compare previews with the final image from the same starting noise.</p>
+</div>
+<section id="compare" aria-label="Preview comparison">
+<div class="controls">
+<strong id="model">FLUX.1-dev</strong>
+<div id="choices" aria-label="Choose a scene" role="group"></div>
+<div class="arrows"><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">→</button></div>
+</div>
+<div class="grid" aria-live="polite">
+<figure><img src="assets/samples/bears-raw.webp" alt="Raw preview of bears"><figcaption><span id="baseline">Raw Euler</span><small>4 steps</small></figcaption></figure>
+<figure class="ours"><img src="assets/samples/bears-ours.webp" alt="Corrected preview of bears"><figcaption>Ours<small>4 steps</small></figcaption></figure>
+<figure><img src="assets/samples/bears-target.webp" alt="Full render of bears"><figcaption>Reference<small>28 steps</small></figcaption></figure>
+</div>
+<label hidden id="switch"><input type="checkbox"> <span></span></label>
+</section>
+<section id="method" class="split">
+<div><h2>Method</h2>
+<p>A fast preview can look convincing and still show the wrong scene. For seed selection, we want it to predict the image a longer run will produce for that particular seed.</p>
+<p><b>Input correction</b> adjusts the initial noise before sampling. A learned network predicts a residual, then the corrected noise is rescaled to its original norm.</p>
+<p><b>Trajectory correction</b> adjusts the denoising process at each step. Both approaches use a full-step image from the same starting noise as the reconstruction target during training.</p></div>
+<a href="assets/figures/method.png"><img loading="lazy" src="assets/figures/method.png" alt="Input correction acts once before denoising. Trajectory correction acts at each step. Both branches compare the preview to the full-step reference."></a>
+</section>
+<section id="selection" class="split">
+<div><h2>Choosing a seed</h2>
+<p>For one prompt, generate eight four-step FLUX.1-dev previews. Rank them with a scorer such as PickScore. Restart from the winning seed’s original noise and render just that image in 28 steps.</p>
+<p>To measure how well this works offline, render all eight references and compare the selected image’s score with the best score in the pool.</p></div>
+<div class="chart">
+<b>Denoiser evaluations for eight candidates</b>
+<p>Preview, then render one <strong>60</strong></p>
+<div class="bar short"></div>
+<p>Render all eight <strong>224</strong></p><div class="bar"></div>
+<p class="note">8 × 4 + 28 versus 8 × 28. Counts exclude decoding and scoring and do not measure elapsed time.</p>
+</div>
+</section>
+<section id="checkpoints"><h2>Checkpoints</h2>
+<p>Download the learned corrections from Google Drive. Base model weights are separate.</p>
+<div class="links">
+<a href="https://drive.google.com/file/d/1wM30g-yVTMkTNwhoUQm9oASaM474bG58/view?usp=sharing">FLUX.1-dev · Trajectory LoRA ↗</a>
+<a href="https://drive.google.com/file/d/1QDKXkrI-2NHchdB5wwru15_4-m5jC49g/view">SD 1.5 and SDXL · Trajectory ZIP ↗</a>
+<a href="https://drive.google.com/file/d/1lmEx0RqtAreix8_wz4s3cf5M5yqc9sDI/view?usp=sharing">CelebA-HQ · Input corrector ↗</a>
+<a href="https://drive.google.com/file/d/1GcJuc-20WUACjLDmFCVDd2wi8fqsvW4i/view?usp=sharing">Bedroom to CelebA · Input corrector ↗</a>
+</div></section>
+</main>
+<footer>Faithful Previews <a href="#top">Back to top ↑</a></footer>
+</body></html>
