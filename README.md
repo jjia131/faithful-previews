@@ -1,6 +1,6 @@
 # Faithful Few-Step Previews
 
-Research code for **Unlocking Few-Step Diffusion for Faithful Previews**.
+Research code for **[Unlocking Few-Step Diffusion for Faithful Previews](https://arxiv.org/abs/2609.34406)**.
 Evaluate oracle noise optimization, learned input correction, trajectory
 correction, and preview-based candidate selection using supplied checkpoints.
 
