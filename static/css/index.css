@@ -168,7 +168,71 @@ body {
   }
 }
 
-.survey-links a:not([href]) {
-  opacity: 0.55;
-  pointer-events: none;
+#survey {
+  color: white;
+  background: radial-gradient(ellipse at top right, #17699b, transparent 65%),
+              linear-gradient(105deg, #46228e, #3334a3);
+  padding: 1.25rem 1.5rem;
+  font-size: .95rem;
+}
+.survey-inner, .survey-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.survey-inner {
+  max-width: 960px;
+  margin: auto;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.survey-status {
+  color: #aaffdc;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: .78rem;
+  letter-spacing: .09em;
+}
+.survey-status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 10px 1px 0;
+  border-radius: 50%;
+  background: #76ffbf;
+  box-shadow: 0 0 0 4px #76ffbf30;
+}
+#survey-title {
+  font: 700 clamp(1.25rem, 2.3vw, 1.6rem)/1.25 'Google Sans', sans-serif;
+  margin: .25rem 0;
+}
+.survey-links {
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+.survey-links a {
+  background: #ffdf71;
+  color: #211843;
+  border-radius: 2rem;
+  padding: .75rem 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color .15s;
+}
+.survey-links a:hover, .survey-links a:focus-visible {
+  background: white;
+}
+.survey-links a:focus-visible {
+  outline: 3px solid #aaffdc;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .survey-inner { flex-direction: column; text-align: center; }
+  #survey { padding: 1rem .75rem; font-size: .875rem; }
+  .survey-links { gap: .4rem; }
+  .survey-links a { padding: .75rem .65rem; }
+}
+@media (max-width: 360px) {
+  .survey-links a span { display: none; }
 }
