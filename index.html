@@ -1,63 +1,220 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unlocking Few-Step Diffusion for Faithful Previews</title>
-<meta name="description" content="Compare corrected diffusion previews with full-step renders from the same noise across FLUX.1-dev, SDXL and Stable Diffusion 1.5.">
-<link rel="stylesheet" href="style.css">
-<script src="gallery.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="description" content="How closely can a few-step diffusion preview predict the full image generated from the same initial noise?">
+  <meta property="og:title" content="Unlocking Few-Step Diffusion for Faithful Previews">
+  <meta property="og:description" content="How closely can a few-step diffusion preview predict the full image generated from the same initial noise?">
+  <meta property="og:image" content="static/images/noise_enhance_workflow4.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Unlocking Few-Step Diffusion for Faithful Previews">
+  <meta name="twitter:description" content="How closely can a few-step diffusion preview predict the full image generated from the same initial noise?">
+  <meta name="twitter:image" content="static/images/noise_enhance_workflow4.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <title>Unlocking Few-Step Diffusion for Faithful Previews</title>
+  <!-- <link rel="icon" type="image/x-icon" href="static/images/favicon.ico"> -->
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <!-- Keep the template carousel working when opening the page offline. -->
+  <script>
+    if (!window.jQuery) {
+      document.addEventListener('DOMContentLoaded', function () {
+        bulmaCarousel.attach('.carousel', {slidesToScroll: 1, slidesToShow: 1,
+          loop: true, infinite: true, autoplay: true, autoplaySpeed: 5000});
+        bulmaSlider.attach();
+      });
+    }
+  </script>
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script src="static/js/bulma-carousel.min.js"></script>
+  <script src="static/js/bulma-slider.min.js"></script>
+  <script>if (window.jQuery) document.write('<script src="static/js/index.js"><\/script>');</script>
 </head>
-<body id="top">
-<header><nav aria-label="Project">
-<a class="brand" href="#top"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor" transform="rotate(-12 16 16)"><rect x="1" y="3" width="21" height="21" rx="5" opacity=".22"/><rect x="6" y="6" width="21" height="21" rx="5" opacity=".48"/><rect x="11" y="9" width="21" height="21" rx="5"/></g></svg>Faithful Previews</a>
-<a href="#method">Method</a><a href="#selection">Selection</a><a class="pill" href="#checkpoints">Checkpoints ↓</a>
-</nav></header>
-<main>
-<div class="intro">
-<h1>Unlocking Few-Step Diffusion<br> for <em>Faithful Previews</em></h1>
-<p>See what a diffusion model will generate in just a few steps.<br> Compare previews with the final image from the same starting noise.</p>
-</div>
-<section id="compare" aria-label="Preview comparison">
-<div class="controls">
-<strong id="model">FLUX.1-dev</strong>
-<div id="choices" aria-label="Choose a scene" role="group"></div>
-<div class="arrows"><button id="prev" aria-label="Previous scene">←</button><button id="next" aria-label="Next scene">→</button></div>
-</div>
-<div class="grid" aria-live="polite">
-<figure><img src="assets/samples/bears-raw.webp" alt="Raw preview of bears"><figcaption><span id="baseline">Raw Euler</span><small>4 steps</small></figcaption></figure>
-<figure class="ours"><img src="assets/samples/bears-ours.webp" alt="Corrected preview of bears"><figcaption>Ours<small>4 steps</small></figcaption></figure>
-<figure><img src="assets/samples/bears-target.webp" alt="Full render of bears"><figcaption>Reference<small>28 steps</small></figcaption></figure>
-</div>
-<label hidden id="switch"><input type="checkbox"> <span></span></label>
-</section>
-<section id="method" class="split">
-<div><h2>Method</h2>
-<p>A fast preview can look convincing and still show the wrong scene. For seed selection, we want it to predict the image a longer run will produce for that particular seed.</p>
-<p><b>Input correction</b> adjusts the initial noise before sampling. A learned network predicts a residual, then the corrected noise is rescaled to its original norm.</p>
-<p><b>Trajectory correction</b> adjusts the denoising process at each step. Both approaches use a full-step image from the same starting noise as the reconstruction target during training.</p></div>
-<a href="assets/figures/method.png"><img loading="lazy" src="assets/figures/method.png" alt="Input correction acts once before denoising. Trajectory correction acts at each step. Both branches compare the preview to the full-step reference."></a>
-</section>
-<section id="selection" class="split">
-<div><h2>Choosing a seed</h2>
-<p>For one prompt, generate eight four-step FLUX.1-dev previews. Rank them with a scorer such as PickScore. Restart from the winning seed’s original noise and render just that image in 28 steps.</p>
-<p>To measure how well this works offline, render all eight references and compare the selected image’s score with the best score in the pool.</p></div>
-<div class="chart">
-<b>Denoiser evaluations for eight candidates</b>
-<p>Preview, then render one <strong>60</strong></p>
-<div class="bar short"></div>
-<p>Render all eight <strong>224</strong></p><div class="bar"></div>
-<p class="note">8 × 4 + 28 versus 8 × 28. Counts exclude decoding and scoring and do not measure elapsed time.</p>
-</div>
-</section>
-<section id="checkpoints"><h2>Checkpoints</h2>
-<p>Download the learned corrections from Google Drive. Base model weights are separate.</p>
-<div class="links">
-<a href="https://drive.google.com/file/d/1wM30g-yVTMkTNwhoUQm9oASaM474bG58/view?usp=sharing">FLUX.1-dev · Trajectory LoRA ↗</a>
-<a href="https://drive.google.com/file/d/1QDKXkrI-2NHchdB5wwru15_4-m5jC49g/view">SD 1.5 and SDXL · Trajectory ZIP ↗</a>
-<a href="https://drive.google.com/file/d/1lmEx0RqtAreix8_wz4s3cf5M5yqc9sDI/view?usp=sharing">CelebA-HQ · Input corrector ↗</a>
-<a href="https://drive.google.com/file/d/1GcJuc-20WUACjLDmFCVDd2wi8fqsvW4i/view?usp=sharing">Bedroom to CelebA · Input corrector ↗</a>
-</div></section>
-</main>
-<footer>Faithful Previews <a href="#top">Back to top ↑</a></footer>
-</body></html>
+
+<body>
+
+  <section class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop">
+        <div class="columns is-centered">
+          <div class="column has-text-centered">
+            <h1 class="title is-1 publication-title">Unlocking Few-Step Diffusion for Faithful Previews</h1>
+            <div class="is-size-5 publication-authors">
+              <!-- Replace with linked author blocks and affiliation superscripts on release. -->
+              <span class="author-block"><b><a>Anonymous Authors</a></b></span>
+            </div>
+            <div class="is-size-6 publication-authors" style="margin-top: 0.5em;">
+              <!-- Affiliations -->
+            </div>
+
+            <div class="column has-text-centered">
+              <div class="publication-links">
+
+                <!-- Supplementary Blog link -->
+                <span class="link-block">
+                  <a href="static/blog/blog.html" target="_blank"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fas fa-file-alt"></i>
+                    </span>
+                    <span>Blog</span>
+                  </a>
+                </span>
+
+                <!-- Github link -->
+                <span class="link-block">
+                  <a aria-disabled="true" title="Link pending release" class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="fab fa-github"></i>
+                    </span>
+                    <span>Code</span>
+                  </a>
+                </span>
+
+                <!-- ArXiv abstract Link -->
+                <span class="link-block">
+                  <a aria-disabled="true" title="Link pending release"
+                    class="external-link button is-normal is-rounded is-dark">
+                    <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                    </span>
+                    <span>arXiv</span>
+                  </a>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paper abstract -->
+  <section class="section hero is-light">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered has-text-centered">
+        <div class="column is-four-fifths">
+          <h2 class="title is-3">Abstract</h2>
+          <div class="content has-text-justified">
+            <p>
+              Can a few denoising steps predict the image that a full diffusion sampler will produce?
+              A visually appealing preview can still mislead a user choosing among random seeds.
+              We study preview fidelity by comparing each short run with a full run from the same
+              initial noise. We first optimize the initial noise separately for each reference
+              image to test how closely a frozen three-step sampler can reproduce it.
+              We then study two learned corrections that can generate previews without access
+              to the reference image.
+            </p>
+            <ul>
+              <li><b>Input correction</b> adjusts the initial noise once before denoising.</li>
+              <li><b>Trajectory correction</b> adjusts the sampling trajectory at each denoising step.</li>
+            </ul>
+            <p>
+              We evaluate reconstruction and test whether previews can guide candidate selection.
+              For FLUX.1-dev, we rank eight four-step previews and run the full 28-step sampler
+              from the selected seed. This requires 60 denoiser evaluations, compared with 224
+              for rendering all eight candidates in full.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End paper abstract -->
+
+  <!-- Image carousel -->
+  <section class="hero is-small">
+    <div class="hero-body">
+      <div class="container">
+        <div id="results-carousel" class="carousel results-carousel">
+
+          <div class="item">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 16px;">
+              <div style="text-align: center;">
+                <a href="static/images/sd15_cfg5_v2.webp" target="_blank"><img src="static/images/sd15_cfg5_v2.webp" alt="SD15 CFG5 V2" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+              <div style="text-align: center;">
+                <a href="static/images/sdxl_cfg5_v2.webp" target="_blank"><img src="static/images/sdxl_cfg5_v2.webp" alt="SDXL CFG5 V2" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+            </div>
+            <div class="subtitle has-text-centered">Three-step previews and 60-step references for SD 1.5 (left) and SDXL (right) at CFG 5.</div>
+          </div>
+          <div class="item">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 16px;">
+              <div style="text-align: center;">
+                <a href="static/images/sd15_cfg1_v2.webp" target="_blank"><img src="static/images/sd15_cfg1_v2.webp" alt="SD15 CFG1 V2" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+              <div style="text-align: center;">
+                <a href="static/images/sdxl_cfg1_v2.webp" target="_blank"><img src="static/images/sdxl_cfg1_v2.webp" alt="SDXL CFG1 V2" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+            </div>
+            <div class="subtitle has-text-centered">Three-step previews and 60-step references for SD 1.5 (left) and SDXL (right) at CFG 1.</div>
+          </div>
+          <div class="item">
+            <div style="display: flex; justify-content: center; align-items: center; gap: 16px;">
+              <div style="text-align: center;">
+                <a href="static/images/oracle_preview.webp" target="_blank"><img src="static/images/oracle_preview.webp" alt="ORACLE PREVIEW" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+              <div style="text-align: center;">
+                <a href="static/images/schnell_comparison.webp" target="_blank"><img src="static/images/schnell_comparison.webp" alt="SCHNELL COMPARISON" style="width: 100%; max-width: 400px;" /></a>
+              </div>
+            </div>
+            <div class="subtitle has-text-centered">Oracle noise optimization (left) and four-step FLUX previews (right).</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End image carousel -->
+
+  <!--BibTex citation -->
+  <section class="section" id="BibTeX">
+    <div class="container is-max-desktop content">
+      <h2 class="title">BibTeX</h2>
+      <pre><code>@misc{faithfulpreviews,
+  title={Unlocking Few-Step Diffusion for Faithful Previews}
+}</code></pre>
+    </div>
+  </section>
+  <!--End BibTex citation -->
+
+
+  <footer class="footer">
+    <div class="container">
+      <div class="columns is-centered">
+        <div class="column is-8">
+          <div class="content">
+
+            <p>
+              This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank">Creative
+                Commons Attribution-ShareAlike 4.0 International License</a>.
+            </p>
+            <p>
+              Website source code based on the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project
+              page. If you want to reuse their <a href="https://github.com/eliahuhorwitz/Academic-project-page-template"
+                target="_blank">source code</a>, please credit them appropriately.
+            </p>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+</body>
+
+</html>

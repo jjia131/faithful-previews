@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choosing a diffusion seed with a few-step preview</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafbfc; color: #222; margin: 0; padding: 0; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem 1rem; background: #fff; box-shadow: 0 2px 8px #0001; border-radius: 8px; }
+    h1 { font-size: 2.2rem; margin-bottom: 0.5em; }
+    h2 { font-size: 1.5rem; margin-top: 2em; margin-bottom: 0.5em; }
+    h3 { font-size: 1.2rem; margin-top: 1.5em; margin-bottom: 0.5em; }
+    p, ul, ol, table { line-height: 1.7; }
+    img { max-width: 100%; height: auto; border-radius: 6px; box-shadow: 0 1px 4px #0002; }
+    .center { display: flex; flex-direction: column; align-items: center; }
+    .figure-caption { font-size: 0.95em; color: #555; margin-top: 0.3em; text-align: center; }
+    blockquote { border-left: 4px solid #b3c6ff; background: #f6f8ff; margin: 1em 0; padding: 0.7em 1em; color: #333; }
+    table { border-collapse: collapse; margin: 1em auto; width: 95%; background: #f9f9f9; }
+    th, td { border: 1px solid #ddd; padding: 0.5em 0.7em; text-align: center; }
+    th { background: #e6eaff; }
+    code { background: #f4f4f4; border-radius: 3px; padding: 0.1em 0.3em; font-size: 0.98em; }
+    @media (max-width: 600px) { .container { padding: 0.5rem; } }
+  </style>
+</head>
+<body>
+<div class="container">
+<h1>Choosing a diffusion seed with a few-step preview</h1>
+<p>Imagine asking for a photo of a church. One seed might put the church in the distance, while another fills the frame with its facade. Can you choose the composition you prefer before paying for every full render?</p>
+<div class="center"><img src="../images/noise_enhance_workflow4.png" alt="Four full renders compared with four previews followed by one full render."><p class="figure-caption">Pick a seed from short previews, then render that seed in full.</p></div>
+<h2>What makes a preview useful?</h2>
+<p>Look at the bears in the third row below. The Schnell image shows bears in profile walking across the grass. The full render shows them facing the camera. Both images depict bears, but only one composition tells you what to expect from the final render.</p>
+<div class="center"><img src="../images/schnell_comparison.webp" alt="Raw Euler, Schnell, corrected preview and full reference for four scenes."><p class="figure-caption">Compare each four-step image with the 28-step reference on the right.</p></div>
+<h2>Two ways to correct a preview</h2>
+<p>During training, we can afford to generate the full image and use it as a target. An input corrector learns to change the starting noise. A trajectory corrector intervenes during the short run, making a correction at each step. At preview time, neither approach needs the full image.</p>
+<div class="center"><img src="../images/method.png" alt="Input correction and trajectory correction during training."></div>
+<h2>How much work does screening save?</h2>
+<p>For eight FLUX.1-dev candidates, four steps per preview cost 32 denoiser evaluations. After ranking the previews, we restart the full sampler from the chosen seed’s original noise. The final 28 steps bring the total to 60. Rendering every candidate would take 224 evaluations. These counts exclude decoding and scoring.</p>
+<p><a href="../../index.html">Back to the project page</a></p>
+</div>
+</body>
+</html>
