@@ -51,11 +51,14 @@
           <div class="column has-text-centered">
             <h1 class="title is-1 publication-title">Unlocking Few-Step Diffusion for Faithful Previews</h1>
             <div class="is-size-5 publication-authors">
-              <!-- Replace with linked author blocks and affiliation superscripts on release. -->
-              <span class="author-block"><b><a>Anonymous Authors</a></b></span>
+              <span class="author-block"><b><a href="https://jjia131.github.io/" target="_blank">Jing Jia<sup>1</sup></a></b>,</span>
+              <span class="author-block"><b><a href="https://liusf15.github.io/" target="_blank">Sifan Liu<sup>2</sup></a></b>,</span>
+              <span class="author-block"><b><a href="https://guanyangwang.github.io/" target="_blank">Guanyang Wang<sup>3</sup></a></b></span>
             </div>
             <div class="is-size-6 publication-authors" style="margin-top: 0.5em;">
-              <!-- Affiliations -->
+              <div><sup>1</sup>Department of Computer Science, Rutgers University</div>
+              <div><sup>2</sup>Department of Statistical Science, Duke University</div>
+              <div><sup>3</sup>Department of Statistics, Rutgers University</div>
             </div>
 
             <div class="column has-text-centered">
@@ -84,7 +87,7 @@
 
                 <!-- ArXiv abstract Link -->
                 <span class="link-block">
-                  <a aria-disabled="true" title="Link pending release"
+                  <a href="https://arxiv.org/abs/2609.34406" target="_blank"
                     class="external-link button is-normal is-rounded is-dark">
                     <span class="icon">
                       <i class="ai ai-arxiv"></i>
@@ -100,6 +103,18 @@
     </div>
   </section>
 
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Preview before rendering</h2>
+      <figure>
+        <a href="static/images/noise_enhance_workflow4.png" target="_blank">
+          <img src="static/images/noise_enhance_workflow4.png" alt="Four full renders compared with four previews and one final render." width="960">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 1.</b> For the same prompt, preview four seeds in three steps each. Run all 60 steps only for the chosen seed.</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <!-- Paper abstract -->
   <section class="section hero is-light">
     <div class="container is-max-desktop">
@@ -108,23 +123,22 @@
           <h2 class="title is-3">Abstract</h2>
           <div class="content has-text-justified">
             <p>
-              Can a few denoising steps predict the image that a full diffusion sampler will produce?
-              A visually appealing preview can still mislead a user choosing among random seeds.
-              We study preview fidelity by comparing each short run with a full run from the same
-              initial noise. We first optimize the initial noise separately for each reference
-              image to test how closely a frozen three-step sampler can reproduce it.
-              We then study two learned corrections that can generate previews without access
-              to the reference image.
+              A few-step diffusion sample can look plausible yet give a misleading picture of
+              what the full sampler will generate from the same seed. We find that even a frozen
+              sampler with only three or four steps can closely reproduce its full-step output
+              when we optimize the starting noise for each image.
             </p>
-            <ul>
-              <li><b>Input correction</b> adjusts the initial noise once before denoising.</li>
-              <li><b>Trajectory correction</b> adjusts the sampling trajectory at each denoising step.</li>
-            </ul>
             <p>
-              We evaluate reconstruction and test whether previews can guide candidate selection.
-              For FLUX.1-dev, we rank eight four-step previews and run the full 28-step sampler
-              from the selected seed. This requires 60 denoiser evaluations, compared with 224
-              for rendering all eight candidates in full.
+              We use full-step images as training targets to learn two corrections. One adjusts
+              the starting noise and the other adjusts individual denoising updates. On
+              unconditional benchmarks, our method reduces mean squared reconstruction error
+              by 53–78% compared with retrained LD3. The input corrector also transfers to
+              longer sampling schedules without additional training.
+            </p>
+            <p>
+              On SD 1.5, SDXL, and FLUX.1-dev, the corrected previews better preserve the ranking
+              of full renders. Users can screen several seeds quickly and spend the full sampling
+              budget on the most promising ones.
             </p>
           </div>
         </div>
@@ -132,6 +146,81 @@
     </div>
   </section>
   <!-- End paper abstract -->
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Two ways to correct a preview</h2>
+      <figure>
+        <a href="static/images/method.png" target="_blank">
+          <img src="static/images/method.png" alt="Input and trajectory correction trained against a shared full-step reference." width="740" loading="lazy">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 2.</b> Input correction adjusts the noise once before sampling. Trajectory correction acts at each denoising step. Both learn from the final reference image.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">What can a frozen sampler reconstruct?</h2>
+      <figure>
+        <a href="static/images/oracle_preview.webp" target="_blank">
+          <img src="static/images/oracle_preview.webp" alt="Raw samples, full-step targets and optimized samples for Church, Bedroom and FLUX.1-dev." width="640" loading="lazy">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 3.</b> Optimizing the initial noise for each target recovers details missing from the raw preview. This experiment requires the target image and additional optimization.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Learned input correction</h2>
+      <figure>
+        <a href="static/images/representative_preview_details.png" target="_blank">
+          <img src="static/images/representative_preview_details.png" alt="CIFAR-10, LSUN-Church and CelebA-HQ comparisons with enlarged details." width="960" loading="lazy">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 4.</b> The learned corrector runs once before three DDIM steps. Compare the church window and facial details with the reference in the last column.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Transfer across sampling budgets</h2>
+      <figure>
+        <a href="static/images/psnr_hps.png" target="_blank">
+          <img src="static/images/psnr_hps.png" alt="PSNR and HPS v2.1 versus DDIM step count on LSUN-Church and CelebA-HQ." width="800" loading="lazy">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 5.</b> We reuse the three-step corrector at four, six and eight steps. At these budgets, stronger attenuation (p = 2.5) gives the highest PSNR, while p = 1.7 gives the highest human preference score (HPS). Dashed lines show uncorrected DDIM.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Transfer across backbones</h2>
+      <figure>
+        <a href="static/images/bedroom_to_celeba_3x3.png" target="_blank">
+          <img src="static/images/bedroom_to_celeba_3x3.png" alt="Raw three-step faces, 20-step references and transferred three-step corrections." width="600" loading="lazy">
+        </a>
+        <figcaption class="content mt-3"><b>Figure 6.</b> We train the corrector with a frozen Bedroom model and CelebA targets, then apply it unchanged to CelebA-HQ. The corrected portraits recover sharper features but can also change details such as lip color.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container is-max-desktop has-text-centered">
+      <h2 class="title is-3">Can previews identify the best seed?</h2>
+      <div class="content has-text-justified">
+        <p>We rank eight previews for each prompt and compare their ordering with the ranking of the full renders.
+        Across scoring methods and guidance scales, average Spearman correlation rises from 0.298 with ConSolver
+        to 0.387 with our method on SD 1.5, and from 0.319 with LD3 to 0.421 on SDXL.</p>
+        <p>For FLUX.1-dev, screening eight four-step previews and rendering one selected seed takes
+        <b>60 denoiser evaluations</b>. Rendering all eight takes 224. The selected image earns an average
+        PickScore of 23.19, compared with 22.93 for random selection and 23.53 for the best of eight full renders.
+        See <a href="https://arxiv.org/html/2609.34406v1#S4">Tables 3 and 4</a> for the full comparison.</p>
+      </div>
+    </div>
+  </section>
 
   <!-- Image carousel -->
   <section class="hero is-small">
@@ -161,18 +250,6 @@
             </div>
             <div class="subtitle has-text-centered">Three-step previews and 60-step references for SD 1.5 (left) and SDXL (right) at CFG 1.</div>
           </div>
-          <div class="item">
-            <div style="display: flex; justify-content: center; align-items: center; gap: 16px;">
-              <div style="text-align: center;">
-                <a href="static/images/oracle_preview.webp" target="_blank"><img src="static/images/oracle_preview.webp" alt="ORACLE PREVIEW" style="width: 100%; max-width: 400px;" /></a>
-              </div>
-              <div style="text-align: center;">
-                <a href="static/images/schnell_comparison.webp" target="_blank"><img src="static/images/schnell_comparison.webp" alt="SCHNELL COMPARISON" style="width: 100%; max-width: 400px;" /></a>
-              </div>
-            </div>
-            <div class="subtitle has-text-centered">Oracle noise optimization (left) and four-step FLUX previews (right).</div>
-          </div>
-
         </div>
       </div>
     </div>
@@ -183,8 +260,11 @@
   <section class="section" id="BibTeX">
     <div class="container is-max-desktop content">
       <h2 class="title">BibTeX</h2>
-      <pre><code>@misc{faithfulpreviews,
-  title={Unlocking Few-Step Diffusion for Faithful Previews}
+      <pre><code>@article{jia2026unlocking,
+  title={Unlocking Few-Step Diffusion for Faithful Previews},
+  author={Jia, Jing and Liu, Sifan and Wang, Guanyang},
+  journal={arXiv preprint arXiv:2609.34406},
+  year={2026}
 }</code></pre>
     </div>
   </section>
