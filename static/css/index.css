@@ -220,7 +220,7 @@ body {
 #survey[open] .survey-toggle::before { content: "−"; }
 .survey-body { padding: 0 18px 18px; }
 .survey-body h2 { color: #292d2b; font-size: 1.36rem; font-weight: 700; line-height: 1.2; }
-.survey-body p { margin: 12px 0; font-size: .9rem; }
+.survey-choices { margin-top: 12px; }
 .survey-pair, .survey-choices { display: flex; gap: 8px; }
 .survey-pair { margin-top: 14px; font-size: .8rem; text-align: center; }
 .survey-pair figure { flex: 1; }
@@ -240,5 +240,5 @@ body {
   #survey { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   #survey .survey-pair { display: none; }
   .survey-body h2 { font-size: 1.1rem; }
-  .survey-body p { margin: 8px 0; }
+  .survey-choices { margin-top: 8px; }
 }
