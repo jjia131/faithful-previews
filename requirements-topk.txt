@@ -1,0 +1,2 @@
+# Optional ImageReward scorer. PickScore uses the core Transformers dependency.
+image-reward==1.5

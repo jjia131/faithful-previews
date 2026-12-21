@@ -1,0 +1,16 @@
+# Python 3.10+; choose a CUDA-compatible PyTorch installation first.
+torch>=2.6,<2.13
+torchvision>=0.21,<0.28
+diffusers==0.38.0
+transformers==4.57.3
+peft==0.19.1
+accelerate>=1.2,<2
+huggingface-hub>=0.34,<1
+safetensors>=0.4.5
+numpy>=1.26,<3
+scipy>=1.11,<2
+Pillow>=10,<13
+tqdm>=4.67
+sentencepiece>=0.2
+protobuf>=4
+PyYAML>=6

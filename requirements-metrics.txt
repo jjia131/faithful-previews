@@ -1,0 +1,4 @@
+# Optional reconstruction metrics; MSE and PSNR need only requirements.txt.
+lpips==0.1.4
+scikit-image>=0.22,<0.27
+pyiqa==0.1.15.post2
