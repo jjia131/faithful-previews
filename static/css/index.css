@@ -232,15 +232,15 @@ body {
 .survey-pair img { display: block; width: 100%; border-radius: 8px; margin-bottom: 4px; }
 #survey .survey-choices a {
   flex: 1;
-  background: var(--author-blue);
-  color: #06213a !important;
+  background: #0978c2;
+  color: white !important;
   padding: 12px 0;
   border-radius: 24px;
   font-size: .875rem;
   font-weight: 600;
   text-align: center;
 }
-#survey .survey-choices a:hover { background: #50b7fa; }
+#survey .survey-choices a:hover { background: var(--survey-ink); }
 @media (max-width: 767px), (max-height: 600px) {
   #survey { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   #survey .survey-pair { display: none; }
