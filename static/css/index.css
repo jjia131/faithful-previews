@@ -70,8 +70,12 @@ body {
 .publication-authors {
 }
 
+.publication-authors {
+  --author-blue: hsl(204, 86%, 53%);
+}
+
 .publication-authors a {
-   color: hsl(204, 86%, 53%) !important;
+   color: var(--author-blue) !important;
 }
 
 .publication-authors a:hover {
@@ -169,7 +173,7 @@ body {
 }
 
 #survey {
-  --survey-green: #08764f;
+  --survey-ink: #126397;
   position: fixed;
   z-index: 20;
   right: 20px;
@@ -178,10 +182,10 @@ body {
   max-height: 85vh;
   overflow: auto;
   background: white;
-  border: 1px solid #e1e6e3;
-  border-top: 4px solid var(--survey-green);
+  border: 1px solid #dce5ef;
+  border-top: 4px solid var(--author-blue);
   border-radius: 16px;
-  box-shadow: 0 8px 32px #192c2326, 0 2px 6px #192c230d;
+  box-shadow: 0 8px 32px #16385726, 0 2px 6px #1638570d;
 }
 #survey[open] { width: 316px; }
 #survey summary {
@@ -190,16 +194,17 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px 10px 18px;
-  color: var(--survey-green);
+  color: var(--survey-ink);
   font-weight: 700;
   cursor: pointer;
   list-style: none;
 }
 #survey summary::-webkit-details-marker { display: none; }
-#survey summary:focus-visible { outline: 2px solid var(--survey-green); outline-offset: -3px; }
+#survey summary:focus-visible { outline: 2px solid var(--author-blue); outline-offset: -3px; }
 #survey[open] .survey-closed, #survey:not([open]) .survey-open { display: none; }
-.survey-open { font-size: .9rem; color: var(--survey-green); }
+.survey-open { font-size: .9rem; color: var(--survey-ink); }
 .survey-open::before {
+  color: var(--author-blue);
   content: "";
   display: inline-block;
   background: currentColor;
@@ -210,7 +215,7 @@ body {
 }
 .survey-toggle {
   border-radius: 50%;
-  background: #edf6f1;
+  background: #eef6fc;
   text-align: center;
   font: 20px/28px sans-serif;
   width: 28px;
@@ -227,15 +232,15 @@ body {
 .survey-pair img { display: block; width: 100%; border-radius: 8px; margin-bottom: 4px; }
 #survey .survey-choices a {
   flex: 1;
-  background: var(--survey-green);
-  color: white !important;
+  background: var(--author-blue);
+  color: #06213a !important;
   padding: 12px 0;
   border-radius: 24px;
   font-size: .875rem;
   font-weight: 600;
   text-align: center;
 }
-#survey .survey-choices a:hover { background: #09553b; }
+#survey .survey-choices a:hover { background: #50b7fa; }
 @media (max-width: 767px), (max-height: 600px) {
   #survey { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   #survey .survey-pair { display: none; }
