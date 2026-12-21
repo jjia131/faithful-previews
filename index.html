@@ -317,14 +317,12 @@
         <figcaption class="content mt-3">In the original study, about <b>54%</b> of ratings for our method were 5 out of 5,
           compared with 28% for LD3 and 25% for DPM++.</figcaption>
       </figure>
-      <p class="mt-4"><button class="button is-link is-light is-rounded" id="show-survey">Show survey invitation</button>
+      <p class="mt-4">
+        <a class="button is-link is-light is-rounded" id="participate-survey"
+          href="https://forms.gle/sb51yeSd2nad6EFL6" target="_blank" rel="noopener noreferrer">Participate in the survey</a>
       </p>
       <script>
-        document.getElementById("show-survey").onclick = () => {
-          const survey = document.getElementById("survey");
-          survey.open = true;
-          survey.querySelector("a").focus({preventScroll: true});
-        };
+        document.getElementById('participate-survey').href = document.getElementById('survey-link').href;
       </script>
 
       <!-- Insert the published Google Sheets chart URL in src and uncomment this block.
