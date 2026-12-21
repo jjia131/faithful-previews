@@ -44,7 +44,7 @@
 
 <body>
 
-  <aside id="survey" class="publication-authors has-text-centered" aria-labelledby="survey-title">
+  <aside id="survey" tabindex="-1" class="publication-authors has-text-centered" aria-labelledby="survey-title">
     <p id="survey-title"><strong>How well do our previews match the final images?</strong></p>
     <p><span class="survey-status">Still accepting responses</span> ·
       <a href="https://forms.gle/sb51yeSd2nad6EFL6" target="_blank" rel="noopener noreferrer">Survey 1</a> ·
@@ -52,6 +52,15 @@
       <a href="https://forms.gle/mQWxP1QXWgCNSFCN7" target="_blank" rel="noopener noreferrer">Survey 3</a>
     </p>
   </aside>
+  <a class="survey-tab" href="#survey" hidden>Take a survey ↑</a>
+  <script>
+    if ('IntersectionObserver' in window) {
+      const surveyTab = document.querySelector('.survey-tab');
+      new IntersectionObserver(([entry]) => {
+        surveyTab.hidden = entry.isIntersecting;
+      }).observe(document.getElementById('survey'));
+    }
+  </script>
 
   <section class="hero">
     <div class="hero-body">
