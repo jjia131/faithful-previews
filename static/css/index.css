@@ -161,3 +161,9 @@ body {
 @media (max-width: 767px) {
   .preview-banner { grid-template-columns: 1fr; gap: 0.75rem; }
 }
+
+@media (max-width: 480px) {
+  .title.is-1.publication-title {
+    font-size: 9vw;
+  }
+}
