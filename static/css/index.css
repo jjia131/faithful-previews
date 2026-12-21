@@ -135,3 +135,29 @@ body {
 
 
 
+.preview-banner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.preview-banner > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.preview-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.preview-banner figcaption {
+  margin-top: 5px;
+  font-size: clamp(11px, 1.25vw, 14px);
+}
+.preview-banner figure:nth-child(2) figcaption {
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .preview-banner { grid-template-columns: 1fr; gap: 0.75rem; }
+}
